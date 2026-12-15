@@ -853,8 +853,8 @@
       document.getElementById('v_time').textContent = c.Course_Days_Time || '—';
       document.getElementById('v_inst').textContent = c.Instructor || '—';
       document.getElementById('v_dur').textContent = (c.Duration_Months || c.Duration_Weeks)
-        ? `${c.Duration_Months || '—'} شهر (${c.Duration_Weeks || '—'} أسبوع)`
-        : '—';
+  ? `${c.Duration_Months || '—'} (${c.Duration_Weeks || '—'} أسبوع)`
+  : '—';
       document.getElementById('v_price').textContent = c.Total_Price ? `${c.Total_Price} جنيه مصري` : '—';
 
       const instCard = document.getElementById('installmentPreviewCard');
