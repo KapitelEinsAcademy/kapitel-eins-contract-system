@@ -568,8 +568,16 @@
           <input type="text" id="s_name" required oninput="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_nid">الرقم القومي <span class="req-star">*</span></label>
-          <input type="text" id="s_nid" maxlength="14" required oninput="syncContract()">
+          <label for="s_nat">الجنسية <span class="req-star">*</span></label>
+          <input type="text" id="s_nat" value="مصري" placeholder="مثال: مصري، سوري، ألماني..." required oninput="syncContract()">
+        </div>
+        <div class="form-group">
+          <label for="s_nid">الرقم القومي <span style="font-size:12px;color:#475569;">(أو الباسبور)</span></label>
+          <input type="text" id="s_nid" maxlength="14" placeholder="14 رقماً للمصريين" oninput="syncContract()">
+        </div>
+        <div class="form-group">
+          <label for="s_passport">رقم جواز السفر <span style="font-size:12px;color:#475569;">(بديل الرقم القومي لغير المصريين)</span></label>
+          <input type="text" id="s_passport" placeholder="أدخل رقم الباسبور إذا لم يوجد رقم قومي" oninput="syncContract()">
         </div>
         <div class="form-group">
           <label for="s_issue">تاريخ صدور البطاقة <span class="req-star">*</span></label>
@@ -613,7 +621,7 @@
         <h2 id="c_doc_title">عقد اتفاق حجز دورة تدريبية</h2>
         <p><strong>التاريخ:</strong> <span class="fill-tag" id="c_today"></span></p>
         <p>إنه في يوم الموافق <span class="fill-tag" id="c_today_2"></span> حرر في تاريخه بين كلاً من: أولا: شركة كابيتل وان لخدمات التعليم - ش . ذ . م . م وتحمل سجل تجارى رقم 282614 استثمار القاهرة ويمثلها في التوقيع السيد / صموئيل ممدوح رياض بصفته المدير للشركة ومقرها 8 شارع رستم باشا جاردن سيتي - قصر النيل - القاهرة (<strong>طرف أول</strong>).</p>
-        <p>ثانيا :- السيد/ <span class="fill-tag" id="c_name">................</span> بطاقة رقم قومي <span class="fill-tag" id="c_nid">................</span> والمقيم في <span class="fill-tag" id="c_addr">................</span> مصري الجنسية - الديانة <span class="fill-tag" id="c_rel">........</span> صادرة بتاريخ <span class="fill-tag" id="c_issue">..../..../....</span> رقم تليفون <span class="fill-tag" id="c_phone">...........</span> بريد إلكتروني <span class="fill-tag" id="c_email">................</span> (<strong>طرف ثاني</strong>).</p>
+        <p>ثانيا :- السيد/ <span class="fill-tag" id="c_name">................</span> <span id="c_id_clause">بطاقة رقم قومي <span class="fill-tag" id="c_nid">................</span></span> والمقيم في <span class="fill-tag" id="c_addr">................</span> الجنسية: <span class="fill-tag" id="c_nat">مصري</span> - الديانة <span class="fill-tag" id="c_rel">........</span> صادرة بتاريخ <span class="fill-tag" id="c_issue">..../..../....</span> رقم تليفون <span class="fill-tag" id="c_phone">...........</span> بريد إلكتروني <span class="fill-tag" id="c_email">................</span> (<strong>طرف ثاني</strong>).</p>
         <p>بعد أن أقر الطرفان بأهليتهما القانونية للتصرفات والتعاقد واتفقوا على الآتي:-</p>
         <p><strong>بند تمهيدي:</strong> وحيث إن الطرف الأول والممثل في شركة كابيتل وان المبينة وصفاً وتفصيلاً بصدر العقد والتي تعمل في مجال إقامة وتشغيل وتدريب وتنمية المهارات البشرية وتعليم اللغة الألمانية. فقد أعلن الطرف الأول عن بدء دورة تدريبية جديدة لتعليم اللغة الألمانية بشكل بسيط وتفاعلي وممارسة حقيقية للغة بشكل عملي ومبين ذلك من خلال الملحق رقم 1. وإن الطرف الثاني يرغب في الاشتراك لتلك الدورة معلناً قبوله لكافة الشروط والاشتراطات المعلنة من قبل الطرف الأول وقد وافق عليه بشكل كامل ونهائي فقد اتفقوا على الآتي:</p>
         <p><strong>البند الأول:</strong> يعتبر التمهيد السابق جزء لا يتجزأ من هذا العقد ومكملاً له...</p>
@@ -681,7 +689,7 @@
 
         <div style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,31,84,0.3);display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
           <div><strong>الاسم:</strong> <span id="p_name">—</span></div>
-          <div><strong>الرقم القومي:</strong> <span id="p_nid">—</span></div>
+          <div><strong>الرقم القومي / الباسبور:</strong> <span id="p_nid">—</span></div>
           <div><strong>التوقيع المرسوم:</strong> <img id="p_sig" class="preview-thumb" style="margin-top:4px;max-height:70px;" alt="التوقيع المرسوم"></div>
         </div>
       </div>
@@ -727,7 +735,7 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPXgForv4BYd3jnIX6g5pFbjIisM19lbE_WSi3MKDcfAly6WTFNPy3YeH2QGhIZOCSHw/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHOOj64E4QoGT_yWiIdDkQsw7dVH8b-jsafgXWU5FPTqbgyU-zJS2qvCSy3br8KV7Q_w/exec';
     const DRAFT_KEY = 'ke_contract_draft_v1';
 
     let courseData = null;
@@ -738,7 +746,10 @@
     let drawing = false;
     let lx = 0, ly = 0;
 
-    const draftIds = ['groupInput', 's_name', 's_nid', 's_issue', 's_rel', 's_addr', 's_phone', 's_email', 's_pay', 's_rec'];
+    const draftIds = [
+      'groupInput', 's_name', 's_nat', 's_nid', 's_passport',
+      's_issue', 's_rel', 's_addr', 's_phone', 's_email', 's_pay', 's_rec'
+    ];
 
     document.addEventListener('DOMContentLoaded', () => {
       setToday();
@@ -853,8 +864,8 @@
       document.getElementById('v_time').textContent = c.Course_Days_Time || '—';
       document.getElementById('v_inst').textContent = c.Instructor || '—';
       document.getElementById('v_dur').textContent = (c.Duration_Months || c.Duration_Weeks)
-  ? `${c.Duration_Months || '—'} (${c.Duration_Weeks || '—'} أسبوع)`
-  : '—';
+        ? `${c.Duration_Months || '—'} (${c.Duration_Weeks || '—'} أسبوع)`
+        : '—';
       document.getElementById('v_price').textContent = c.Total_Price ? `${c.Total_Price} جنيه مصري` : '—';
 
       const instCard = document.getElementById('installmentPreviewCard');
@@ -889,7 +900,9 @@
 
     function syncContract() {
       const name = document.getElementById('s_name').value.trim();
+      const nat = document.getElementById('s_nat').value.trim();
       const nid = document.getElementById('s_nid').value.trim();
+      const passport = document.getElementById('s_passport').value.trim();
       const issue = document.getElementById('s_issue').value.trim();
       const rel = document.getElementById('s_rel').value.trim();
       const addr = document.getElementById('s_addr').value.trim();
@@ -900,7 +913,16 @@
 
       document.getElementById('c_name').textContent = name || '................';
       document.getElementById('c_name_2').textContent = name || '................';
-      document.getElementById('c_nid').textContent = nid || '................';
+      document.getElementById('c_nat').textContent = nat || '................';
+
+      let idClauseHtml = `بطاقة رقم قومي <span class="fill-tag">${esc(nid || '................')}</span>`;
+      if (!nid && passport) {
+        idClauseHtml = `جواز سفر رقم <span class="fill-tag">${esc(passport)}</span>`;
+      } else if (nid && passport) {
+        idClauseHtml = `بطاقة رقم قومي <span class="fill-tag">${esc(nid)}</span> / جواز سفر رقم <span class="fill-tag">${esc(passport)}</span>`;
+      }
+      document.getElementById('c_id_clause').innerHTML = idClauseHtml;
+
       document.getElementById('c_addr').textContent = addr || '................';
       document.getElementById('c_rel').textContent = rel || '........';
       document.getElementById('c_issue').textContent = issue || '..../..../....';
@@ -908,7 +930,7 @@
       document.getElementById('c_email').textContent = email || '................';
 
       document.getElementById('p_name').textContent = name || '—';
-      document.getElementById('p_nid').textContent = nid || '—';
+      document.getElementById('p_nid').textContent = nid || passport || '—';
 
       const c = courseData || {};
       const isInst = c.Contract_Type === 'installment';
@@ -1065,7 +1087,9 @@
       if (!courseData || !courseData.Group_Code) return showErr('يرجى تحميل بيانات جروب صحيح أولاً.');
       const student = {
         name: document.getElementById('s_name').value.trim(),
+        nationality: document.getElementById('s_nat').value.trim(),
         nationalId: document.getElementById('s_nid').value.trim(),
+        passportNo: document.getElementById('s_passport').value.trim(),
         idIssueDate: document.getElementById('s_issue').value.trim(),
         religion: document.getElementById('s_rel').value.trim(),
         address: document.getElementById('s_addr').value.trim(),
@@ -1075,7 +1099,8 @@
         receiptSerial: document.getElementById('s_rec').value.trim()
       };
       if (!student.name) return showErr('يرجى إدخال الاسم بالكامل.');
-      if (!student.nationalId) return showErr('يرجى إدخال الرقم القومي.');
+      if (!student.nationality) return showErr('يرجى إدخال الجنسية.');
+      if (!student.nationalId && !student.passportNo) return showErr('يرجى إدخال الرقم القومي أو رقم جواز السفر.');
       if (!student.idIssueDate) return showErr('يرجى إدخال تاريخ صدور البطاقة.');
       if (!student.religion) return showErr('يرجى إدخال الديانة.');
       if (!student.address) return showErr('يرجى إدخال محل الإقامة.');
