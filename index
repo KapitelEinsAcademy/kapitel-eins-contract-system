@@ -581,7 +581,7 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHOOj64E4QoGT_yWiIdDkQsw7dVH8b-jsafgXWU5FPTqbgyU-zJS2qvCSy3br8KV7Q_w/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPXgForv4BYd3jnIX6g5pFbjIisM19lbE_WSi3MKDcfAly6WTFNPy3YeH2QGhIZOCSHw/exec';
     const DRAFT_KEY = 'ke_contract_draft_v1';
 
     let courseData = null;
