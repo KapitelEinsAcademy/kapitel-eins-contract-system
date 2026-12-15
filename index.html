@@ -19,7 +19,7 @@
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       margin: 0;
-      padding: 20px;
+      padding: 22px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -46,41 +46,42 @@
 
     .container {
       width: 100%;
-      max-width: 960px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.72);
+      max-width: 980px;
+      background: rgba(255, 255, 255, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       padding: 36px;
-      border-radius: 20px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border-radius: 22px;
+      box-shadow: 0 22px 45px rgba(0, 15, 45, 0.24);
       position: relative;
       z-index: 1;
       color: var(--navy-color);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
 
     .header {
       text-align: center;
       margin-bottom: 26px;
-      border-bottom: 2px solid rgba(0, 31, 84, 0.18);
-      padding-bottom: 18px;
+      border-bottom: 2px solid rgba(0, 31, 84, 0.16);
+      padding-bottom: 20px;
     }
 
     .academy-logo {
-      max-height: 88px;
+      max-height: 90px;
       max-width: 240px;
       width: auto;
       height: auto;
       object-fit: contain;
       display: block;
       margin: 0 auto 12px auto;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.9);
-      padding: 6px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 6px 12px;
+      box-shadow: 0 4px 12px rgba(0, 31, 84, 0.1);
     }
 
     .header h1 {
       color: var(--navy-color);
-      font-size: 26px;
+      font-size: 27px;
       margin: 0 0 6px 0;
       font-weight: 800;
     }
@@ -97,27 +98,45 @@
       margin-top: 10px;
       background: var(--navy-color);
       color: #ffffff;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.2px;
     }
 
     .panel-box {
-      background: rgba(248, 250, 252, 0.9);
-      border: 1px solid rgba(0, 31, 84, 0.2);
-      border-radius: 14px;
-      padding: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(0, 31, 84, 0.18);
+      border-radius: 16px;
+      padding: 22px;
       margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(0, 31, 84, 0.06);
     }
 
     .panel-title {
-      margin: 0 0 14px 0;
-      font-size: 17px;
+      margin: 0 0 16px 0;
+      font-size: 17.5px;
       font-weight: 800;
       color: var(--navy-color);
-      border-bottom: 1px solid rgba(0, 31, 84, 0.15);
+      border-bottom: 2px solid rgba(234, 88, 12, 0.28);
       padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: var(--primary-color);
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .lookup-row {
@@ -135,13 +154,14 @@
 
     .course-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 12px;
     }
 
     .tile {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(0, 31, 84, 0.16);
+      background: #f8fafc;
+      border: 1px solid rgba(0, 31, 84, 0.15);
+      border-right: 3px solid var(--primary-color);
       border-radius: 10px;
       padding: 10px 12px;
     }
@@ -157,6 +177,36 @@
       color: var(--navy-color);
       font-weight: 800;
       margin-top: 2px;
+    }
+
+    .installment-preview-card {
+      margin-top: 14px;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: none;
+    }
+
+    .installment-preview-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--navy-color);
+      margin-bottom: 8px;
+    }
+
+    .installment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+
+    .inst-item {
+      background: #ffffff;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
     }
 
     .form-grid {
@@ -188,7 +238,7 @@
       border-radius: 8px;
       font-size: 15px;
       font-family: inherit;
-      background-color: rgba(255, 255, 255, 0.94);
+      background-color: #ffffff;
       color: var(--navy-color);
     }
 
@@ -199,10 +249,10 @@
     }
 
     .contract-sheet {
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid rgba(0, 31, 84, 0.28);
+      background: #ffffff;
+      border: 2px solid rgba(0, 31, 84, 0.25);
       border-radius: 14px;
-      padding: 24px;
+      padding: 26px;
       font-size: 14px;
       color: var(--navy-color);
     }
@@ -212,6 +262,10 @@
       text-align: center;
       font-size: 20px;
       color: var(--navy-color);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 8px;
+      border-radius: 8px;
     }
 
     .table-wrap {
@@ -247,7 +301,7 @@
     }
 
     .appendix {
-      background: rgba(248, 250, 252, 0.95);
+      background: #f8fafc;
       border: 1px solid rgba(0, 31, 84, 0.18);
       border-right: 4px solid var(--primary-color);
       border-radius: 10px;
@@ -278,9 +332,9 @@
     }
 
     .upload-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: #f8fafc;
       border: 1.5px dashed rgba(0, 31, 84, 0.3);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 14px;
       text-align: center;
     }
@@ -297,16 +351,16 @@
 
     .sig-box {
       background: #ffffff;
-      border: 1px solid rgba(0, 31, 84, 0.25);
-      border-radius: 10px;
-      padding: 10px;
+      border: 1.5px solid rgba(0, 31, 84, 0.25);
+      border-radius: 12px;
+      padding: 12px;
     }
 
     canvas#sigCanvas {
       width: 100%;
-      height: 170px;
+      height: 175px;
       display: block;
-      border: 1px dashed rgba(0, 31, 84, 0.3);
+      border: 1px dashed rgba(0, 31, 84, 0.35);
       border-radius: 8px;
       background: #fffdfb;
       touch-action: none;
@@ -323,11 +377,15 @@
       cursor: pointer;
       font-weight: 700;
       font-family: inherit;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.1s;
     }
 
     .btn:hover:not(:disabled) {
       background: var(--secondary-color);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.99);
     }
 
     .btn-secondary {
@@ -398,7 +456,7 @@
 
     <!-- 1. Course Data -->
     <div class="panel-box">
-      <h2 class="panel-title">1. بيانات الدورة والجروب</h2>
+      <h2 class="panel-title"><span class="step-badge">1</span> بيانات الدورة والجروب</h2>
       <div class="lookup-row">
         <input type="text" id="groupInput" placeholder="أدخل كود الجروب (مثال: B1.1-G1-Cash)">
         <button type="button" class="btn btn-secondary" onclick="loadCourse()">تحميل بيانات الجروب</button>
@@ -415,11 +473,21 @@
         <div class="tile"><div class="lbl">المدة</div><div class="val" id="v_dur">—</div></div>
         <div class="tile"><div class="lbl">التكلفة المالية</div><div class="val" id="v_price">—</div></div>
       </div>
+
+      <div class="installment-preview-card" id="installmentPreviewCard">
+        <div class="installment-preview-title">تفاصيل نظام التقسيط المعتمد لهذا الجروب</div>
+        <div class="installment-grid">
+          <div class="inst-item"><strong>دفعة الحجز (40%):</strong> <span id="ip_down">—</span> جنيه</div>
+          <div class="inst-item"><strong>القسط الثاني (30%):</strong> <span id="ip_inst2">—</span> جنيه (بعد شهر من البداية)</div>
+          <div class="inst-item"><strong>القسط الثالث (30%):</strong> <span id="ip_inst3">—</span> جنيه (في الشهر التالي)</div>
+          <div class="inst-item"><strong>المصاريف الإدارية:</strong> <span id="ip_admin">300</span> جنيه (مع الدفعة الأولى)</div>
+        </div>
+      </div>
     </div>
 
     <!-- 2. Student Data -->
     <div class="panel-box">
-      <h2 class="panel-title">2. بيانات المتدرب (الطرف الثاني)</h2>
+      <h2 class="panel-title"><span class="step-badge">2</span> بيانات المتدرب (الطرف الثاني)</h2>
       <div class="form-grid">
         <div class="form-group">
           <label for="s_name">الاسم بالكامل *</label>
@@ -465,7 +533,7 @@
 
     <!-- 3. Contract Text & Appendix -->
     <div class="panel-box">
-      <h2 class="panel-title">3. نص العقد واللائحة الداخلية</h2>
+      <h2 class="panel-title"><span class="step-badge">3</span> نص العقد واللائحة الداخلية</h2>
       <div class="contract-sheet">
         <h2 id="c_doc_title">عقد اتفاق حجز دورة تدريبية</h2>
         <p><strong>التاريخ:</strong> <span class="fill-tag" id="c_today"></span></p>
@@ -539,7 +607,7 @@
         <div style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,31,84,0.3);display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
           <div><strong>الاسم:</strong> <span id="p_name">—</span></div>
           <div><strong>الرقم القومي:</strong> <span id="p_nid">—</span></div>
-          <div><strong>التوقيع:</strong> <img id="p_sig" class="preview-thumb" style="margin-top:4px;" alt="التوقيع"></div>
+          <div><strong>التوقيع المرسوم:</strong> <img id="p_sig" class="preview-thumb" style="margin-top:4px;max-height:70px;" alt="التوقيع المرسوم"></div>
         </div>
       </div>
 
@@ -551,7 +619,7 @@
 
     <!-- 4. IDs & Signature -->
     <div class="panel-box">
-      <h2 class="panel-title">4. صور البطاقة والتوقيع الإلكتروني</h2>
+      <h2 class="panel-title"><span class="step-badge">4</span> صور البطاقة والتوقيع اليدوي</h2>
       <div class="uploads-grid">
         <div class="upload-card">
           <label for="frontFile">صورة البطاقة - الوجه الأمامي *</label>
@@ -565,11 +633,11 @@
         </div>
       </div>
 
-      <label>التوقيع الإلكتروني *</label>
+      <label>التوقيع اليدوي للعميل (رسم حر) *</label>
       <div class="sig-box">
         <canvas id="sigCanvas"></canvas>
         <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <span style="font-size:12.5px;">ارسم التوقيع بالماوس أو بإصبعك</span>
+          <span style="font-size:12.5px;">ارسم توقيعك بخط اليد داخل الإطار (بالماوس أو بالإصبع أو بالقلم)</span>
           <button type="button" class="btn btn-secondary" onclick="clearSig()">مسح التوقيع</button>
         </div>
       </div>
@@ -581,13 +649,14 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPXgForv4BYd3jnIX6g5pFbjIisM19lbE_WSi3MKDcfAly6WTFNPy3YeH2QGhIZOCSHw/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHOOj64E4QoGT_yWiIdDkQsw7dVH8b-jsafgXWU5FPTqbgyU-zJS2qvCSy3br8KV7Q_w/exec';
     const DRAFT_KEY = 'ke_contract_draft_v1';
 
     let courseData = null;
     let frontB64 = '';
     let backB64 = '';
     let signed = false;
+    let strokeCount = 0;
     let drawing = false;
     let lx = 0, ly = 0;
 
@@ -689,6 +758,17 @@
         : '—';
       document.getElementById('v_price').textContent = c.Total_Price ? `${c.Total_Price} جنيه مصري` : '—';
 
+      const instCard = document.getElementById('installmentPreviewCard');
+      if (c.Contract_Type && isInst) {
+        instCard.style.display = 'block';
+        document.getElementById('ip_down').textContent = c.Down_Payment_40 || '—';
+        document.getElementById('ip_inst2').textContent = c.Installment_2_30 || '—';
+        document.getElementById('ip_inst3').textContent = c.Installment_3_30 || '—';
+        document.getElementById('ip_admin').textContent = c.Admin_Fees || '300';
+      } else {
+        instCard.style.display = 'none';
+      }
+
       document.getElementById('ct_level').textContent = c.Level || '—';
       document.getElementById('ct_title').textContent = c.Course_Title || '—';
       document.getElementById('ct_total_s').textContent = c.Total_Sessions || '—';
@@ -733,6 +813,7 @@
 
       const c = courseData || {};
       const isInst = c.Contract_Type === 'installment';
+      const adminFees = c.Admin_Fees || '300';
 
       document.getElementById('c_payment').innerHTML = isInst
         ? `<p><strong>البند الثالث:</strong> طريقة السداد - يتم سداد من الطرف الثاني المشترك دفعة حجز (الكورس المراد الاشتراك فيه) وقدرها <strong>40%</strong> من قيمة الكورس الإجمالية: المستوى (<span class="fill-tag">${esc(c.Level || '—')}</span>) بسداد قيمة (<span class="fill-tag">${esc(pay)}</span>) وقدره (<span class="fill-tag">${esc(c.Down_Payment_40 || '—')}</span>) فقط جنيه، ثم عند بدأ الكورس يتم دفع <strong>30%</strong> (<span class="fill-tag">${esc(c.Installment_2_30 || '—')}</span> جنيه) أخرى بعد شهر من بداية الكورس & <strong>30%</strong> (<span class="fill-tag">${esc(c.Installment_3_30 || '—')}</span> جنيه) القيمة المتبقية من قيمة الكورس وتسدد في الشهر التالي وهذه مواعيد نهائية ولا رجعة وقد قبل الطرف الثاني بتلك المواعيد وبطرق السداد المبينة بصدره وتم إعطاء الطرف الثاني إيصال معتمد باسم الطرف الأول يحمل رقم مسلسل: (<span class="fill-tag">${esc(rec || '—')}</span>) ومرفق صورة الإيصال بالعقد المزيل بتوقيع الطرفين مثبت فيه المخالصة لقيمة الكورس مبين فيه قيمة المبلغ المسدد وتاريخه.</p>`
@@ -742,7 +823,7 @@
         ? `<p><strong>البند الخامس - التزامات المتدرب:</strong><br>
            1- حضور المتقدم للكورس والمشار إليه بالطرف الثاني قبل بداية الكورس بمدة قدرها أسبوع لإجراء مقابلة شخصية لتحديد مستوى المتقدم وتحديد الكورس للمتدرب.<br>
            2- في حالة قيام الطرف الثاني للمتقدم بالاعتذار عن الكورس المتعاقد عليه وقبل بداية الكورس المتفق عليه (بأسبوعين) ويشترط وجود عذر قهري مقبول من قبل الطرف الثاني وفي هذه الحالة يتم خصم نسبة <strong>25%</strong> من قيمة الحجز المدفوع كتعويض عن الضرر في الاشتراك بالدورة، أما في حالة الاعتذار عن الحضور بالدورة قبلها بأسبوع وما أقل من ذلك لا يتم استرجاع المبلغ المدفوع بمثابة تعويض عن الضرر الناشئ عن هذا الاعتذار بفقدان مكان متدرب في الكورس لدى الطرف الأول ولا يجوز رده ولا يحق للطرف الثاني المطالبة بأي حالة من الأحوال بقيمة الحجز المدفوع أو رد جزء منه لثبوت الخطأ والضرر من جانبه وهذا متفق عليه بين الطرفين بشكل نهائي ولا رجعة فيه وقد قبل الطرف الثاني بهذا الشرط وقت حجز الكورس المتفق عليه.<br>
-           3- يتم دفع مبلغ <strong>300 جنيه</strong> (ثلاثمائة جنيه) نظير رسوم ومصاريف إدارية لا تُخصم من القيمة الإجمالية للكورس ويتم سدادها مع القسط الأول المقدر 40% وهذا متفق عليه بين الطرفين بشكل نهائي.<br>
+           3- يتم دفع مبلغ <strong>${esc(adminFees)} جنيه</strong> نظير رسوم ومصاريف إدارية لا تُخصم من القيمة الإجمالية للكورس ويتم سدادها مع القسط الأول المقدر 40% وهذا متفق عليه بين الطرفين بشكل نهائي.<br>
            4- اتفق الطرفان بأنه في حالة تخلف الطرف الثاني (المتدرب) عن حضور امتحان نصف المستوى أو الامتحان النهائي يتم دفع مبلغ <strong>200 جنيه</strong> (مائتان جنيه) تحت مسمى بند الإعادة ولهذا لتوفير محاضر جديد بميعاد آخر جديد.<br>
            5- يقر الطرف الثاني بالتزامه التام والكامل بلائحة القواعد والالتزامات التي يقرها الطرف الأول طول مدة الكورس ومرفقة بملحق هذا العقد ملحق 2.<br>
            6- كافة الملحقات المرفقة بالعقد جزء لا يتجزأ من هذا العقد ومكملة له.</p>`
@@ -774,17 +855,30 @@
       reader.readAsDataURL(f);
     }
 
+    function updateSigPreview() {
+      const canvas = document.getElementById('sigCanvas');
+      const img = document.getElementById('p_sig');
+      if (signed && strokeCount > 0) {
+        img.src = canvas.toDataURL('image/png');
+        img.style.display = 'inline-block';
+      } else {
+        img.removeAttribute('src');
+        img.style.display = 'none';
+      }
+    }
+
     function initSig() {
       const canvas = document.getElementById('sigCanvas');
       const ctx = canvas.getContext('2d');
       function fit() {
         const r = canvas.getBoundingClientRect();
         const prev = signed ? canvas.toDataURL() : null;
-        canvas.width = r.width;
-        canvas.height = r.height;
+        canvas.width = Math.max(1, Math.floor(r.width));
+        canvas.height = Math.max(1, Math.floor(r.height));
         ctx.strokeStyle = '#001f54';
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 3;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         if (prev) {
           const im = new Image();
           im.onload = () => ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
@@ -801,37 +895,57 @@
         return { x: cx - r.left, y: cy - r.top };
       }
 
-      canvas.addEventListener('mousedown', e => { drawing = true; const p = pt(e); lx = p.x; ly = p.y; });
+      canvas.addEventListener('mousedown', e => {
+        drawing = true;
+        strokeCount++;
+        const p = pt(e);
+        lx = p.x;
+        ly = p.y;
+      });
       canvas.addEventListener('mousemove', e => {
         if (!drawing) return;
         const p = pt(e);
-        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p.x, p.y); ctx.stroke();
-        lx = p.x; ly = p.y; signed = true;
-        const img = document.getElementById('p_sig');
-        img.src = canvas.toDataURL('image/png');
-        img.style.display = 'inline-block';
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lx = p.x;
+        ly = p.y;
+        signed = true;
+        updateSigPreview();
       });
-      window.addEventListener('mouseup', () => drawing = false);
+      window.addEventListener('mouseup', () => { drawing = false; });
 
-      canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = pt(e); lx = p.x; ly = p.y; }, { passive: false });
+      canvas.addEventListener('touchstart', e => {
+        e.preventDefault();
+        drawing = true;
+        strokeCount++;
+        const p = pt(e);
+        lx = p.x;
+        ly = p.y;
+      }, { passive: false });
       canvas.addEventListener('touchmove', e => {
         if (!drawing) return;
         e.preventDefault();
         const p = pt(e);
-        ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(p.x, p.y); ctx.stroke();
-        lx = p.x; ly = p.y; signed = true;
-        const img = document.getElementById('p_sig');
-        img.src = canvas.toDataURL('image/png');
-        img.style.display = 'inline-block';
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        lx = p.x;
+        ly = p.y;
+        signed = true;
+        updateSigPreview();
       }, { passive: false });
-      window.addEventListener('touchend', () => drawing = false);
+      window.addEventListener('touchend', () => { drawing = false; });
     }
 
     function clearSig() {
       const canvas = document.getElementById('sigCanvas');
       canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
       signed = false;
-      document.getElementById('p_sig').style.display = 'none';
+      strokeCount = 0;
+      updateSigPreview();
     }
 
     function showErr(m) {
@@ -866,7 +980,7 @@
       }
       if (!document.getElementById('agreeBox').checked) return showErr('يرجى الموافقة على بنود العقد واللائحة الداخلية.');
       if (!frontB64 || !backB64) return showErr('يرجى رفع صورة البطاقة (الوجه الأمامي والخلفي).');
-      if (!signed) return showErr('يرجى رسم التوقيع الإلكتروني.');
+      if (!signed || strokeCount === 0) return showErr('يرجى رسم التوقيع اليدوي للعميل.');
 
       const btn = document.getElementById('sendBtn');
       btn.disabled = true;
