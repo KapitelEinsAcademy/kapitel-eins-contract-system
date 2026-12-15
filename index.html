@@ -102,7 +102,6 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
     .panel-box {
@@ -144,12 +143,32 @@
       gap: 10px;
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .lookup-row input {
       flex: 1;
       min-width: 210px;
+    }
+
+    input[readonly] {
+      background-color: #eef2f6;
+      color: var(--navy-color);
+      font-weight: 800;
+      border-color: rgba(0, 31, 84, 0.35);
+      cursor: not-allowed;
+    }
+
+    .locked-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy-color);
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-bottom: 12px;
+      display: none;
     }
 
     .course-grid {
@@ -229,6 +248,11 @@
       font-weight: 700;
       color: var(--navy-color);
       font-size: 14px;
+    }
+
+    .req-star {
+      color: #dc2626;
+      font-weight: 900;
     }
 
     input, select, textarea {
@@ -322,6 +346,55 @@
     .appendix li {
       margin-bottom: 6px;
       font-size: 13.5px;
+    }
+
+    .legal-consent-box {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 2px solid var(--primary-color);
+      border-right: 6px solid var(--navy-color);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .legal-consent-box.checked-active {
+      background: #ecfdf5;
+      border-color: #16a34a;
+      border-right-color: #15803d;
+    }
+
+    .legal-consent-label {
+      margin: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy-color);
+      line-height: 1.75;
+    }
+
+    .legal-consent-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      margin-top: 3px;
+      accent-color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    .legal-badge {
+      display: inline-block;
+      background: var(--navy-color);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
 
     .uploads-grid {
@@ -459,8 +532,9 @@
       <h2 class="panel-title"><span class="step-badge">1</span> بيانات الدورة والجروب</h2>
       <div class="lookup-row">
         <input type="text" id="groupInput" placeholder="أدخل كود الجروب (مثال: B1.1-G1-Cash)">
-        <button type="button" class="btn btn-secondary" onclick="loadCourse()">تحميل بيانات الجروب</button>
+        <button type="button" class="btn btn-secondary" id="loadCourseBtn" onclick="loadCourse()">تحميل بيانات الجروب</button>
       </div>
+      <div class="locked-note" id="lockedGroupNote">🔒 كود الجروب محدد ومقفول تلقائياً من الرابط ولا يمكن تعديله.</div>
       <div id="courseErr" class="msg-box msg-err">لم يتم العثور على بيانات كود الجروب أو الجروب غير مفعل.</div>
 
       <div class="course-grid">
@@ -490,43 +564,44 @@
       <h2 class="panel-title"><span class="step-badge">2</span> بيانات المتدرب (الطرف الثاني)</h2>
       <div class="form-grid">
         <div class="form-group">
-          <label for="s_name">الاسم بالكامل *</label>
-          <input type="text" id="s_name" oninput="syncContract()">
+          <label for="s_name">الاسم بالكامل <span class="req-star">*</span></label>
+          <input type="text" id="s_name" required oninput="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_nid">الرقم القومي *</label>
-          <input type="text" id="s_nid" maxlength="14" oninput="syncContract()">
+          <label for="s_nid">الرقم القومي <span class="req-star">*</span></label>
+          <input type="text" id="s_nid" maxlength="14" required oninput="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_issue">تاريخ صدور البطاقة *</label>
-          <input type="date" id="s_issue" onchange="syncContract()">
+          <label for="s_issue">تاريخ صدور البطاقة <span class="req-star">*</span></label>
+          <input type="date" id="s_issue" required onchange="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_rel">الديانة *</label>
-          <input type="text" id="s_rel" oninput="syncContract()">
+          <label for="s_rel">الديانة <span class="req-star">*</span></label>
+          <input type="text" id="s_rel" required oninput="syncContract()">
         </div>
         <div class="form-group full">
-          <label for="s_addr">محل الإقامة *</label>
-          <input type="text" id="s_addr" oninput="syncContract()">
+          <label for="s_addr">محل الإقامة <span class="req-star">*</span></label>
+          <input type="text" id="s_addr" required oninput="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_phone">رقم التليفون *</label>
-          <input type="tel" id="s_phone" oninput="syncContract()">
+          <label for="s_phone">رقم التليفون <span class="req-star">*</span></label>
+          <input type="tel" id="s_phone" required oninput="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_email">البريد الإلكتروني *</label>
-          <input type="email" id="s_email" oninput="syncContract()">
+          <label for="s_email">البريد الإلكتروني <span class="req-star">*</span></label>
+          <input type="email" id="s_email" required oninput="syncContract()">
         </div>
         <div class="form-group">
-          <label for="s_pay">طريقة السداد *</label>
-          <select id="s_pay" onchange="syncContract()">
+          <label for="s_pay">طريقة السداد <span class="req-star">*</span></label>
+          <select id="s_pay" required onchange="syncContract()">
+            <option value="" disabled selected>اختر طريقة السداد</option>
             <option value="نقداً">نقداً</option>
             <option value="تحويل">تحويل</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="s_rec">رقم مسلسل الإيصال</label>
-          <input type="text" id="s_rec" oninput="syncContract()">
+          <label for="s_rec">رقم مسلسل الإيصال (اختياري)</label>
+          <input type="text" id="s_rec" placeholder="يُترك فارغاً إذا لم يُسلّم بعد" oninput="syncContract()">
         </div>
       </div>
     </div>
@@ -611,10 +686,13 @@
         </div>
       </div>
 
-      <label style="margin-top:14px;cursor:pointer;display:flex;align-items:center;gap:8px;">
-        <input type="checkbox" id="agreeBox" style="width:auto;">
-        <span>أقر بأنني قرأت وفهمت جميع بنود العقد وملحق (2) اللائحة الداخلية وأوافق عليها بالكامل. *</span>
-      </label>
+      <div class="legal-consent-box" id="legalConsentBox">
+        <span class="legal-badge">إقرار وموافقة قانونية ملزمة <span class="req-star">*</span></span>
+        <label class="legal-consent-label" for="agreeBox">
+          <input type="checkbox" id="agreeBox" required onchange="onConsentToggle()">
+          <span>أُقر وأشهد بأهليتي القانونية الكاملة بأنني قد اطلعت وقرأت وفهمت كافة بنود وشروط هذا العقد وملحق (2) الخاص بلائحة القواعد الداخلية بالكامل، وأوافق عليها قبولاً باتاً ونهائياً ولا رجعة فيه، وألتزم بتنفيذها والعمل بمقتضاها طوال مدة التعاقد والدورة التدريبية دون أي تحفظ أو اعتراض.</span>
+        </label>
+      </div>
     </div>
 
     <!-- 4. IDs & Signature -->
@@ -622,18 +700,18 @@
       <h2 class="panel-title"><span class="step-badge">4</span> صور البطاقة والتوقيع اليدوي</h2>
       <div class="uploads-grid">
         <div class="upload-card">
-          <label for="frontFile">صورة البطاقة - الوجه الأمامي *</label>
-          <input type="file" id="frontFile" accept="image/*" onchange="onImagePick(this, 'front')">
+          <label for="frontFile">صورة البطاقة - الوجه الأمامي <span class="req-star">*</span></label>
+          <input type="file" id="frontFile" accept="image/*" required onchange="onImagePick(this, 'front')">
           <img id="frontPrev" class="preview-thumb" alt="وجه البطاقة">
         </div>
         <div class="upload-card">
-          <label for="backFile">صورة البطاقة - الوجه الخلفي *</label>
-          <input type="file" id="backFile" accept="image/*" onchange="onImagePick(this, 'back')">
+          <label for="backFile">صورة البطاقة - الوجه الخلفي <span class="req-star">*</span></label>
+          <input type="file" id="backFile" accept="image/*" required onchange="onImagePick(this, 'back')">
           <img id="backPrev" class="preview-thumb" alt="ضهر البطاقة">
         </div>
       </div>
 
-      <label>التوقيع اليدوي للعميل (رسم حر) *</label>
+      <label>التوقيع اليدوي للعميل (رسم حر) <span class="req-star">*</span></label>
       <div class="sig-box">
         <canvas id="sigCanvas"></canvas>
         <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
@@ -649,7 +727,7 @@
   </div>
 
   <script>
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHOOj64E4QoGT_yWiIdDkQsw7dVH8b-jsafgXWU5FPTqbgyU-zJS2qvCSy3br8KV7Q_w/exec';
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxPXgForv4BYd3jnIX6g5pFbjIisM19lbE_WSi3MKDcfAly6WTFNPy3YeH2QGhIZOCSHw/exec';
     const DRAFT_KEY = 'ke_contract_draft_v1';
 
     let courseData = null;
@@ -668,13 +746,27 @@
       restoreDraft();
       renderCourse();
       syncContract();
+      onConsentToggle();
 
       const gParam = (new URLSearchParams(window.location.search).get('g') || '').trim();
       if (gParam) {
-        document.getElementById('groupInput').value = gParam;
+        const inp = document.getElementById('groupInput');
+        inp.value = gParam;
+        inp.readOnly = true;
+        document.getElementById('loadCourseBtn').style.display = 'none';
+        document.getElementById('lockedGroupNote').style.display = 'block';
+        saveDraft();
         loadCourse();
       }
     });
+
+    function onConsentToggle() {
+      const box = document.getElementById('legalConsentBox');
+      const chk = document.getElementById('agreeBox');
+      if (chk && box) {
+        box.classList.toggle('checked-active', chk.checked);
+      }
+    }
 
     function setToday() {
       const now = new Date();
@@ -718,19 +810,26 @@
       const code = document.getElementById('groupInput').value.trim();
       saveDraft();
       if (!code) return;
+      const errEl = document.getElementById('courseErr');
       try {
         const r = await fetch(`${APPS_SCRIPT_URL}?action=getCourse&g=${encodeURIComponent(code)}`);
         const d = await r.json();
-        if (d && d.Group_Code) {
+        if (d && d.found && d.Group_Code) {
           courseData = d;
-          document.getElementById('courseErr').style.display = 'none';
+          errEl.style.display = 'none';
         } else {
           courseData = null;
-          document.getElementById('courseErr').style.display = 'block';
+          errEl.textContent = d && d.reason === 'INACTIVE_GROUP'
+            ? 'هذا الجروب غير مفعل حالياً في جدول Groups_Config.'
+            : (d && String(d.reason || '').startsWith('MISSING_SHEET_')
+              ? 'لم يتم العثور على تبويب Groups_Config في ملف الشيت.'
+              : 'لم يتم العثور على بيانات كود الجروب أو الجروب غير مفعل.');
+          errEl.style.display = 'block';
         }
       } catch (e) {
         courseData = null;
-        document.getElementById('courseErr').style.display = 'block';
+        errEl.textContent = 'تعذر الاتصال بالخادم لتحميل بيانات الجروب. تأكد من نشر Apps Script وصلاحية الوصول Anyone.';
+        errEl.style.display = 'block';
       }
       renderCourse();
       syncContract();
@@ -816,8 +915,8 @@
       const adminFees = c.Admin_Fees || '300';
 
       document.getElementById('c_payment').innerHTML = isInst
-        ? `<p><strong>البند الثالث:</strong> طريقة السداد - يتم سداد من الطرف الثاني المشترك دفعة حجز (الكورس المراد الاشتراك فيه) وقدرها <strong>40%</strong> من قيمة الكورس الإجمالية: المستوى (<span class="fill-tag">${esc(c.Level || '—')}</span>) بسداد قيمة (<span class="fill-tag">${esc(pay)}</span>) وقدره (<span class="fill-tag">${esc(c.Down_Payment_40 || '—')}</span>) فقط جنيه، ثم عند بدأ الكورس يتم دفع <strong>30%</strong> (<span class="fill-tag">${esc(c.Installment_2_30 || '—')}</span> جنيه) أخرى بعد شهر من بداية الكورس & <strong>30%</strong> (<span class="fill-tag">${esc(c.Installment_3_30 || '—')}</span> جنيه) القيمة المتبقية من قيمة الكورس وتسدد في الشهر التالي وهذه مواعيد نهائية ولا رجعة وقد قبل الطرف الثاني بتلك المواعيد وبطرق السداد المبينة بصدره وتم إعطاء الطرف الثاني إيصال معتمد باسم الطرف الأول يحمل رقم مسلسل: (<span class="fill-tag">${esc(rec || '—')}</span>) ومرفق صورة الإيصال بالعقد المزيل بتوقيع الطرفين مثبت فيه المخالصة لقيمة الكورس مبين فيه قيمة المبلغ المسدد وتاريخه.</p>`
-        : `<p><strong>البند الثالث (2):</strong> طريقة السداد - قام الطرف الثاني المشترك بسداد قيمة (<span class="fill-tag">${esc(pay)}</span>) (الكورس المراد الاشتراك فيه) لصالح الطرف الأول بالكامل وهي مبلغ وقدره (<span class="fill-tag">${esc(c.Total_Price || '—')}</span>) فقط جنيه وهذا قيمة الاشتراك في الكورس الخاص بالمستوى (<span class="fill-tag">${esc(c.Level || '—')}</span>) (<span class="fill-tag">${esc(c.Course_Title || '—')}</span>) وتم إعطاء الطرف الثاني إيصال معتمد باسم الطرف الأول يحمل رقم مسلسل: (<span class="fill-tag">${esc(rec || '—')}</span>) ومرفق صورة الإيصال بالعقد المزيل بتوقيع الطرفين مثبت فيه المخالصة لقيمة الكورس مبين فيه قيمة المبلغ المسدد وتاريخه.</p>`;
+        ? `<p><strong>البند الثالث:</strong> طريقة السداد - يتم سداد من الطرف الثاني المشترك دفعة حجز (الكورس المراد الاشتراك فيه) وقدرها <strong>40%</strong> من قيمة الكورس الإجمالية: المستوى (<span class="fill-tag">${esc(c.Level || '—')}</span>) بسداد قيمة (<span class="fill-tag">${esc(pay || 'نقداً - تحويل')}</span>) وقدره (<span class="fill-tag">${esc(c.Down_Payment_40 || '—')}</span>) فقط جنيه، ثم عند بدأ الكورس يتم دفع <strong>30%</strong> (<span class="fill-tag">${esc(c.Installment_2_30 || '—')}</span> جنيه) أخرى بعد شهر من بداية الكورس & <strong>30%</strong> (<span class="fill-tag">${esc(c.Installment_3_30 || '—')}</span> جنيه) القيمة المتبقية من قيمة الكورس وتسدد في الشهر التالي وهذه مواعيد نهائية ولا رجعة وقد قبل الطرف الثاني بتلك المواعيد وبطرق السداد المبينة بصدره وتم إعطاء الطرف الثاني إيصال معتمد باسم الطرف الأول يحمل رقم مسلسل: (<span class="fill-tag">${esc(rec || '—')}</span>) ومرفق صورة الإيصال بالعقد المزيل بتوقيع الطرفين مثبت فيه المخالصة لقيمة الكورس مبين فيه قيمة المبلغ المسدد وتاريخه.</p>`
+        : `<p><strong>البند الثالث (2):</strong> طريقة السداد - قام الطرف الثاني المشترك بسداد قيمة (<span class="fill-tag">${esc(pay || 'نقداً - تحويل')}</span>) (الكورس المراد الاشتراك فيه) لصالح الطرف الأول بالكامل وهي مبلغ وقدره (<span class="fill-tag">${esc(c.Total_Price || '—')}</span>) فقط جنيه وهذا قيمة الاشتراك في الكورس الخاص بالمستوى (<span class="fill-tag">${esc(c.Level || '—')}</span>) (<span class="fill-tag">${esc(c.Course_Title || '—')}</span>) وتم إعطاء الطرف الثاني إيصال معتمد باسم الطرف الأول يحمل رقم مسلسل: (<span class="fill-tag">${esc(rec || '—')}</span>) ومرفق صورة الإيصال بالعقد المزيل بتوقيع الطرفين مثبت فيه المخالصة لقيمة الكورس مبين فيه قيمة المبلغ المسدد وتاريخه.</p>`;
 
       document.getElementById('c_obligations').innerHTML = isInst
         ? `<p><strong>البند الخامس - التزامات المتدرب:</strong><br>
@@ -975,10 +1074,15 @@
         paymentMethod: document.getElementById('s_pay').value,
         receiptSerial: document.getElementById('s_rec').value.trim()
       };
-      if (!student.name || !student.nationalId || !student.idIssueDate || !student.religion || !student.address || !student.phone || !student.email) {
-        return showErr('يرجى استكمال جميع بيانات المتدرب المطلوبة.');
-      }
-      if (!document.getElementById('agreeBox').checked) return showErr('يرجى الموافقة على بنود العقد واللائحة الداخلية.');
+      if (!student.name) return showErr('يرجى إدخال الاسم بالكامل.');
+      if (!student.nationalId) return showErr('يرجى إدخال الرقم القومي.');
+      if (!student.idIssueDate) return showErr('يرجى إدخال تاريخ صدور البطاقة.');
+      if (!student.religion) return showErr('يرجى إدخال الديانة.');
+      if (!student.address) return showErr('يرجى إدخال محل الإقامة.');
+      if (!student.phone) return showErr('يرجى إدخال رقم التليفون.');
+      if (!student.email) return showErr('يرجى إدخال البريد الإلكتروني.');
+      if (!student.paymentMethod) return showErr('يرجى اختيار طريقة السداد.');
+      if (!document.getElementById('agreeBox').checked) return showErr('يرجى الموافقة على الإقرار القانوني وبنود العقد واللائحة الداخلية.');
       if (!frontB64 || !backB64) return showErr('يرجى رفع صورة البطاقة (الوجه الأمامي والخلفي).');
       if (!signed || strokeCount === 0) return showErr('يرجى رسم التوقيع اليدوي للعميل.');
 
